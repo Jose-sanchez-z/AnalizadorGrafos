@@ -73,9 +73,9 @@ public class Arista {
             int distancia = reciproca ? 11 : 9;
             int x = (int) ((x1 + x2) / 2 - uy * distancia) - ancho / 2;
             int y = (int) ((y1 + y2) / 2 + ux * distancia) + 4;
-            g2d.setColor(new Color(30, 36, 46));
-            g2d.fillRoundRect(x - 3, y - 12, ancho + 6, 16, 5, 5);
             g2d.setColor(Color.WHITE);
+            g2d.fillRoundRect(x - 3, y - 12, ancho + 6, 16, 5, 5);
+            g2d.setColor(new Color(32, 39, 47));
             g2d.drawString(etiqueta, x, y);
         }
 

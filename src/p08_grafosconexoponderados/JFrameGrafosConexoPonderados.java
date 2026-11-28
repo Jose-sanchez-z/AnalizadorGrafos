@@ -42,7 +42,9 @@ public class JFrameGrafosConexoPonderados extends javax.swing.JFrame {
 
     private static final Color CV1 = new Color(95, 201, 242);
     private static final Color CV3 = new Color(255, 192, 0);
-    private static final Color CA1 = new Color(147, 169, 190);
+    private static final Color CA1 = new Color(78, 101, 125);
+    private static final Color FONDO_PANEL = new Color(237, 237, 237);
+    private static final Color COLOR_TEXTO = new Color(32, 39, 47);
 
     private boolean dirigido;
     private boolean ponderado = true;
@@ -696,7 +698,7 @@ public class JFrameGrafosConexoPonderados extends javax.swing.JFrame {
         JScrollPane jSP_resultados = new JScrollPane(jTA_resultados);
         jSP_resultados.setBorder(BorderFactory.createTitledBorder("Resultados"));
         jSP_resultados.setPreferredSize(new Dimension(0, 192));
-        panelGrafo.setBackground(new Color(21, 27, 35));
+        panelGrafo.setBackground(Color.WHITE);
 
         for (JTextArea area : new JTextArea[]{jTA_definicion, jTA_adyacencia, jTA_incidencia,
             jTA_listasAdyacencia, jTA_resultados}) {
@@ -705,7 +707,7 @@ public class JFrameGrafosConexoPonderados extends javax.swing.JFrame {
         }
         for (JScrollPane marco : new JScrollPane[]{jSP_definicion, jSP_adyacencia, jSP_incidencia,
             jSP_listasAdyacencia, jSP_resultados}) {
-            marco.setBackground(new Color(31, 37, 46));
+            marco.setBackground(FONDO_PANEL);
         }
         jTA_definicion.setLineWrap(true);
         jTA_definicion.setWrapStyleWord(true);
@@ -741,9 +743,9 @@ public class JFrameGrafosConexoPonderados extends javax.swing.JFrame {
 
     private void preparaArea(JTextArea area) {
         area.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 14));
-        area.setBackground(new Color(21, 27, 35));
-        area.setForeground(new Color(230, 238, 245));
-        area.setCaretColor(Color.WHITE);
+        area.setBackground(Color.WHITE);
+        area.setForeground(COLOR_TEXTO);
+        area.setCaretColor(COLOR_TEXTO);
         area.setBorder(BorderFactory.createEmptyBorder(5, 8, 5, 8));
     }
 
@@ -824,7 +826,7 @@ public class JFrameGrafosConexoPonderados extends javax.swing.JFrame {
         instrucciones.setEditable(false);
         instrucciones.setFocusable(false);
         instrucciones.setOpaque(false);
-        instrucciones.setForeground(new Color(230, 238, 245));
+        instrucciones.setForeground(COLOR_TEXTO);
         JScrollPane entrada = new JScrollPane(editor);
         Object[] elementos = {instrucciones, entrada};
         Object[] opciones = {"Generar grafo", "Cancelar"};
@@ -880,11 +882,11 @@ public class JFrameGrafosConexoPonderados extends javax.swing.JFrame {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             UIManager.put("swing.boldMetal", Boolean.FALSE);
-            UIManager.put("Panel.background", new Color(31, 37, 46));
-            UIManager.put("OptionPane.background", new Color(31, 37, 46));
-            UIManager.put("OptionPane.messageForeground", new Color(230, 238, 245));
-            UIManager.put("Label.foreground", new Color(230, 238, 245));
-            UIManager.put("TitledBorder.titleColor", new Color(159, 203, 227));
+            UIManager.put("Panel.background", FONDO_PANEL);
+            UIManager.put("OptionPane.background", FONDO_PANEL);
+            UIManager.put("OptionPane.messageForeground", COLOR_TEXTO);
+            UIManager.put("Label.foreground", COLOR_TEXTO);
+            UIManager.put("TitledBorder.titleColor", COLOR_TEXTO);
             new JFrameGrafosConexoPonderados().setVisible(true);
         });
     }
